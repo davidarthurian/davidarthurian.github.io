@@ -24,181 +24,211 @@
     }
 
     *{ box-sizing:border-box; }
+
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(900px 600px at 80% 10%, rgba(125,211,252,0.12), transparent 60%),
-                  radial-gradient(900px 600px at 20% 90%, rgba(167,139,250,0.10), transparent 60%),
-                  var(--bg);
+      font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 600px at 80% 10%, rgba(125,211,252,0.12), transparent 60%),
+        radial-gradient(900px 600px at 20% 90%, rgba(167,139,250,0.10), transparent 60%),
+        var(--bg);
       color:var(--text);
       min-height:100vh;
       display:flex;
       flex-direction:column;
     }
-    a{ color:var(--link); text-decoration:none; }
-    a:hover{ color:var(--linkHover); }
+
+    a{
+      color:var(--link);
+      text-decoration:none;
+    }
+
+    a:hover{
+      color:var(--linkHover);
+    }
 
     header{
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(10px);
-      background: rgba(11,18,32,0.65);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
+      position:sticky;
+      top:0;
+      backdrop-filter:blur(10px);
+      background:rgba(11,18,32,0.65);
+      border-bottom:1px solid var(--border);
+      z-index:10;
     }
+
     .nav{
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px 18px;
+      max-width:980px;
+      margin:0 auto;
+      padding:14px 18px;
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:12px;
     }
+
     .brand{
       display:flex;
       align-items:center;
       gap:10px;
       font-weight:700;
-      color: var(--text);
-      letter-spacing: 0.2px;
+      color:var(--text);
+      letter-spacing:0.2px;
     }
-    .brandLogo{ 
-      height:16px; 
-      width:auto; 
-      display:block; 
+
+    .brandLogo{
+      height:16px;
+      width:auto;
+      display:block;
     }
+
     nav{
       display:flex;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap:14px;
+      flex-wrap:wrap;
       justify-content:flex-end;
     }
+
     .nav a{
-      color: var(--muted);
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid transparent;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid transparent;
     }
+
     .nav a:hover{
-      color: var(--text);
-      border-color: var(--border);
-      background: rgba(255,255,255,0.03);
+      color:var(--text);
+      border-color:var(--border);
+      background:rgba(255,255,255,0.03);
     }
 
     main{
       flex:1;
-      max-width: 980px;
+      max-width:980px;
       width:100%;
       margin:0 auto;
-      padding: 34px 18px 30px;
+      padding:34px 18px 30px;
     }
 
     .hero{
-      border: 1px solid var(--border);
-      background: rgba(15,26,46,0.55);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 18px 60px rgba(0,0,0,0.35);
-    }
-    h1{
-      margin: 0 0 8px 0;
-      font-size: clamp(1.8rem, 3vw, 2.3rem);
-      letter-spacing: -0.4px;
-    }
-    .subtitle{
-      margin: 0 0 14px 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-      /* widened so it doesn't “stop early” */
-      max-width: 88ch;
-      line-height: 1.55;
+      border:1px solid var(--border);
+      background:rgba(15,26,46,0.55);
+      border-radius:22px;
+      padding:22px;
+      box-shadow:0 18px 60px rgba(0,0,0,0.35);
     }
 
-    .pillRow{
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
+    h1{
+      margin:0 0 8px 0;
+      font-size:clamp(1.8rem, 3vw, 2.3rem);
+      letter-spacing:-0.4px;
     }
-    .pill{
-      display:inline-flex;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--muted);
-      font-size: 0.95rem;
+
+    .subtitle{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      font-size:1.05rem;
+      max-width:88ch;
+      line-height:1.55;
     }
 
     .btnRow{
       display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
     }
+
     .btn{
       display:inline-flex;
       align-items:center;
       justify-content:center;
       gap:8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--text);
-      font-weight: 700;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      color:var(--text);
+      font-weight:700;
     }
-    .btn:hover{ background: rgba(255,255,255,0.06); }
+
+    .btn:hover{
+      background:rgba(255,255,255,0.06);
+    }
 
     .section{
-      margin-top: 16px;
-      border: 1px solid var(--border);
-      background: rgba(15,26,46,0.45);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .sectionTitle{
-      margin: 0 0 10px 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
+      margin-top:16px;
+      border:1px solid var(--border);
+      background:rgba(15,26,46,0.45);
+      border-radius:18px;
+      padding:18px;
     }
 
+    .sectionTitle{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      letter-spacing:0.2px;
+    }
+
+    /* Stacked cards */
     .cards{
       display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns:1fr;
+      gap:12px;
     }
+
     .card{
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      border-radius: 16px;
-      padding: 14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      border-radius:16px;
+      padding:14px;
     }
+
     .cardTop{
       display:flex;
       justify-content:space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:6px;
     }
-    .cardTitle{ font-weight: 800; }
-    .cardMeta{ color: var(--muted); font-size: 0.95rem; }
-    .cardBody{ color: var(--muted); line-height: 1.5; }
+
+    .cardTitle{
+      font-weight:800;
+    }
+
+    .cardMeta{
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .cardBody{
+      color:var(--muted);
+      line-height:1.5;
+    }
 
     .tagGrid{
       display:flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .pill{
+      display:inline-flex;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-size:0.95rem;
     }
 
     footer{
-      padding: 18px;
-      border-top: 1px solid var(--border);
-      background: rgba(11,18,32,0.55);
+      padding:18px;
+      border-top:1px solid var(--border);
+      background:rgba(11,18,32,0.55);
     }
+
     .footerInner{
-      max-width: 980px;
+      max-width:980px;
       margin:0 auto;
       display:flex;
       justify-content:space-between;
@@ -206,24 +236,29 @@
       gap:12px;
       flex-wrap:wrap;
     }
-    .small{ color: var(--muted); font-size: 0.95rem; }
 
-    @media (max-width: 860px){
-      .cards{ grid-template-columns: 1fr; }
+    .small{
+      color:var(--muted);
+      font-size:0.95rem;
     }
   </style>
 </head>
 
 <body>
+
   <header>
     <div class="nav">
       <div class="brand">
         <img src="logo.png" class="brandLogo" alt="Logo" />
         <span>David Arthurian</span>
       </div>
+
       <nav aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="about.html" style="color: var(--text); border-color: var(--border); background: rgba(255,255,255,0.03);">About</a>
+        <a href="about.html"
+           style="color:var(--text); border-color:var(--border); background:rgba(255,255,255,0.03);">
+          About
+        </a>
         <a href="projects.html">Projects</a>
         <a href="travel.html">Travel</a>
         <a href="cats.html">Cats</a>
@@ -233,108 +268,190 @@
   </header>
 
   <main>
+
+    <!-- ABOUT -->
     <section class="hero">
       <h1>About</h1>
+
       <p class="subtitle">
-        An electrical engineer who likes building practical high-reliability systems, learning quickly, and shipping projects.
-        This page is a quick overview of my experience, skills, and ways to reach me. Click my other tabs to learn more about me!
+        Electrical engineer specializing in high-reliability power systems,
+        spacecraft integration, and power electronics. Currently working on
+        Blue Ring at Blue Origin while pursuing an M.S. in Electrical & Computer
+        Engineering at Georgia Tech. This page is a quick overview of my
+        experience, skills, and ways to reach me.
       </p>
-<!--
-      <div class="pillRow">
-        <span class="pill">📍 Based in: DMV Area</span>
-        <span class="pill">⚙️ Focus: Hardware / Systems</span>
-        <span class="pill">🚀 Interests: IC • Embedded • Power Systems • Integration & Testing </span>
-      </div>
--->
+
       <div class="btnRow">
-    <!--    <a class="btn" href="david-a-resume.pdf" target="_blank" rel="noopener">Download Resume</a> -->
         <a class="btn" href="mailto:davidwarthurian@ieee.org">Email Me</a>
       </div>
     </section>
+
+
+    <!-- EXPERIENCE -->
     <section class="section">
       <h2 class="sectionTitle">Experience</h2>
 
       <div class="cards">
+
+        <!-- BLUE ORIGIN -->
         <div class="card">
           <div class="cardTop">
-            <div class="cardTitle">Electrical Engineer @ Northrop Grumman Space</div>
-            <div class="cardMeta">June 2025 – Present</div>
+            <div class="cardTitle">
+              Electrical Engineer II @ Blue Origin
+            </div>
+            <div class="cardMeta">
+              June 2026 – Present
+            </div>
           </div>
+
           <div class="cardBody">
-            Cognizant Engineer for a critical component on the NASA HALO Program. I am involved in technically managing my component’s success from start to finish.
+            Electrical engineer on Blue Ring focused on spacecraft power systems,
+            hardware-in-the-loop integration and test, power electronics qualification,
+            power budgeting, and next-generation solar array architecture.
           </div>
         </div>
 
+
+        <!-- NORTHROP GRUMMAN -->
         <div class="card">
           <div class="cardTop">
-            <div class="cardTitle">Systems Engineer @ Sempra Energy</div>
-            <div class="cardMeta">June 2023 – June 2025</div>
+            <div class="cardTitle">
+              Electrical Engineer @ Northrop Grumman Space
+            </div>
+            <div class="cardMeta">
+              May 2025 – June 2026
+            </div>
           </div>
+
           <div class="cardBody">
-            Responsible for designing, integrating, & maintaining the SCADA network for a multimillion-customer natural gas control system. Led engineering emergency response to major events such as the 2025 LA fires.
+            Cognizant Engineer for the Electrical Power Subsystem on NASA’s HALO
+            spacecraft, supporting power distribution hardware, spacecraft integration,
+            verification, anomaly resolution, and EPS development.
           </div>
         </div>
+
+
+        <!-- SEMPRA -->
+        <div class="card">
+          <div class="cardTop">
+            <div class="cardTitle">
+              Systems Engineer @ Sempra Energy
+            </div>
+            <div class="cardMeta">
+              June 2023 – May 2025
+            </div>
+          </div>
+
+          <div class="cardBody">
+            Designed and supported high-reliability energy infrastructure,
+            SCADA-based monitoring systems, instrumentation and controls,
+            and engineering emergency-response tools.
+          </div>
+        </div>
+
       </div>
     </section>
+
+
+    <!-- EDUCATION -->
     <section class="section">
       <h2 class="sectionTitle">Education</h2>
-<!--
+
       <div class="cards">
+
+        <!-- GEORGIA TECH -->
         <div class="card">
           <div class="cardTop">
-            <div class="cardTitle">MSEE @ University of California, Los Angeles</div>
-            <div class="cardMeta">Incoming Fall 2026!</div>
+            <div class="cardTitle">
+              M.S. Electrical & Computer Engineering @ Georgia Institute of Technology
+            </div>
+            <div class="cardMeta">
+              Expected Fall 2027
+            </div>
           </div>
+
           <div class="cardBody">
-            Specializing in Integrated Circuits
+            Graduate studies in electrical and computer engineering with interests
+            in power systems, electronics, embedded systems, and spacecraft applications.
           </div>
         </div>
--->
+
+
+        <!-- UCLA -->
         <div class="card">
           <div class="cardTop">
-            <div class="cardTitle">BSEE @ University of California, Los Angeles</div>
-  <!--      <div class="cardMeta">Graduated June 2024</div> -->
+            <div class="cardTitle">
+              B.S. Electrical Engineering @ University of California, Los Angeles
+            </div>
+            <div class="cardMeta">
+              Graduated June 2024
+            </div>
           </div>
+
           <div class="cardBody">
-            Specialized in embedded systems, IEEE Member, HKN ECE Society 
+            Focused on embedded systems. IEEE Member and HKN ECE Society member.
           </div>
         </div>
+
       </div>
     </section>
 
+
+    <!-- SKILLS -->
     <section class="section">
       <h2 class="sectionTitle">Skills</h2>
 
       <div class="tagGrid">
-        <span class="pill">C/C++</span>
+
+        <span class="pill">Power Systems</span>
+        <span class="pill">Power Electronics</span>
+        <span class="pill">Spacecraft EPS</span>
+        <span class="pill">Hardware-in-the-Loop</span>
+        <span class="pill">Integration & Test</span>
+
         <span class="pill">Python</span>
         <span class="pill">MATLAB</span>
-        <span class="pill">SQL/NoSQL</span>
+        <span class="pill">C/C++</span>
+        <span class="pill">Verilog</span>
+        <span class="pill">VHDL</span>
+
         <span class="pill">Git</span>
-        <span class="pill">PCB / CAD</span>
-        <span class="pill">Embedded Systems</span>
-        <span class="pill">FPGA (learning)</span>
-        <span class="pill">Verilog (learning)</span>
-        <span class="pill">VHDL (learning)</span>
-        <span class="pill">Drones</span>
-        <span class="pill">Coffee Chats</span>
-        <span class="pill">SAP</span>
+        <span class="pill">OpenC3</span>
+        <span class="pill">LTSpice</span>
+        <span class="pill">Altium</span>
+        <span class="pill">OrCAD</span>
+
+        <span class="pill">PCB Design</span>
         <span class="pill">Simulink</span>
-        <span class="pill">PID Tuning</span>
-        <span class="pill">Drone Making</span>
+        <span class="pill">Oscilloscopes</span>
+        <span class="pill">Power Analyzers</span>
+        <span class="pill">SCADA</span>
+
       </div>
     </section>
+
   </main>
+
 
   <footer>
     <div class="footerInner">
-      <div class="small">© <span id="year"></span> David Arthurian</div>
-      <div class="small" id="lastUpdated">Site last updated on 01/31/2026</div>
+
+      <div class="small">
+        © <span id="year"></span> David Arthurian
+      </div>
+
+      <div class="small" id="lastUpdated">
+        Site last updated on 09/07/2026
+      </div>
+
     </div>
   </footer>
 
+
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
