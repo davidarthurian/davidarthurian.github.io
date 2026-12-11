@@ -1,149 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homemade NAS | David Arthurian</title>
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-      --accent:#7dd3fc;
-    }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(900px 600px at 80% 10%, rgba(125,211,252,0.12), transparent 60%),
-                  radial-gradient(900px 600px at 20% 90%, rgba(167,139,250,0.10), transparent 60%),
-                  var(--bg);
-      color: var(--text);
-      padding: 30px 18px;
-    }
-
-    .topBar{
-      max-width:900px;
-      margin:0 auto 24px;
-    }
-
-    .navBack{
-      display:inline-block;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color:var(--text);
-    }
-
-    .navBack:hover{
-      background:rgba(255,255,255,0.05);
-    }
-
-    .container{
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    h1{
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .subtitle{
-      color: var(--muted);
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-
-    .section{ margin-bottom: 28px; }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:18px;
-      background: rgba(255,255,255,0.03);
-    }
-
-    p, li{
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    h3{
-      margin-top:0;
-      color: var(--text);
-    }
-
-    .tagRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin: 16px 0 24px;
-    }
-
-    .tag{
-      border:1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--muted);
-      border-radius:999px;
-      padding:7px 10px;
-      font-size:0.9rem;
-    }
-
-    img{
-      width:100%;
-      border-radius:12px;
-      margin-top:12px;
-      border:1px solid var(--border);
-    }
-
-    .diagram{
-      width:100%;
-      margin-top:14px;
-      border:1px solid var(--border);
-      border-radius:14px;
-      background:rgba(255,255,255,0.02);
-    }
-
-    pre{
-      background:#05070d;
-      color:#e6edf7;
-      padding:16px;
-      border-radius:12px;
-      border:1px solid var(--border);
-      font-size:0.9rem;
-      line-height:1.5;
-      overflow-x:auto;
-    }
-
-    .backBtn{
-      display:inline-block;
-      margin-top:20px;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color: var(--text);
-    }
-
-    .backBtn:hover{
-      background: rgba(255,255,255,0.05);
-    }
-  </style>
+  <meta name="description" content="A Raspberry Pi storage server for media and backups.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<div class="topBar">
-  <a href="projects.html" class="navBack">← Back to Projects</a>
-</div>
-
-<div class="container">
-
-  <h1>☁️ Homemade NAS</h1>
+<body class="project-detail" data-section="Projects">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<article class="frame article"><a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+<h1>Homemade NAS</h1>
 
   <div class="subtitle">
     A Raspberry Pi 4-based home network storage server used to centralize family photos, digitized memories, and media across my home network.
@@ -159,7 +47,7 @@
   </div>
 
   <div class="section card">
-    <h3>Overview</h3>
+    <h2>Overview</h2>
 
     <p>
       This project was built during early college as a home network storage system for my family. I used a Raspberry Pi 4, a SATA HAT interface, and a set of four old hard drives to create a network-attached storage server with approximately 4TB of usable storage.
@@ -173,11 +61,11 @@
       I also configured the system to act as a Plex server for movies and media playback, all packaged inside an acrylic housing.
     </p>
 
-    <img src="homemadeNAS.png" alt="Homemade Raspberry Pi NAS with hard drives and acrylic housing">
+    <img loading="lazy" decoding="async" src="homemadeNAS.png" alt="Homemade Raspberry Pi NAS with hard drives and acrylic housing">
   </div>
 
   <div class="section card">
-    <h3>System Diagram</h3>
+    <h2>System Diagram</h2>
 
     <svg class="diagram" viewBox="0 0 800 210">
       <rect x="25" y="70" width="140" height="60" rx="10" fill="rgba(125,211,252,0.10)" stroke="#7dd3fc"/>
@@ -210,7 +98,7 @@
   </div>
 
   <div class="section card">
-    <h3>How I Built It</h3>
+    <h2>How I Built It</h2>
     <ul>
       <li>Used a Raspberry Pi 4 as the main home server.</li>
       <li>Connected four older hard drives through a SATA HAT interface.</li>
@@ -224,7 +112,7 @@
   </div>
 
   <div class="section card">
-    <h3>Technical Breakdown</h3>
+    <h2>Technical Breakdown</h2>
     <p>
       The Raspberry Pi 4 acted as the central controller and server. The SATA HAT allowed multiple hard drives to connect to the Pi, turning it into a compact network-attached storage system. Once configured, the NAS could be accessed by devices on the home network for file storage, browsing, and media playback.
     </p>
@@ -239,7 +127,7 @@
   </div>
 
   <div class="section card">
-    <h3>Example Storage Layout</h3>
+    <h2>Example Storage Layout</h2>
     <pre><code>/Family-NAS
   /Photos
     /Old-Phones
@@ -257,7 +145,7 @@
   </div>
 
   <div class="section card">
-    <h3>What I Learned</h3>
+    <h2>What I Learned</h2>
     <ul>
       <li>How to configure a Raspberry Pi as a home network server.</li>
       <li>How network-attached storage works at a practical level.</li>
@@ -269,15 +157,27 @@
   </div>
 
   <div class="section card">
-    <h3>Reflection</h3>
+    <h2>Reflection</h2>
     <p>
       This project taught me how useful engineering can be when applied to everyday problems. Instead of family memories being spread across DVDs, old phones, and aging laptops, I created a central system that made those files easier to preserve and access. It also gave me hands-on experience with servers, storage, networking, and practical system integration.
     </p>
   </div>
 
   <a href="projects.html" class="backBtn">← Back to Projects</a>
-
-</div>
+</article>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>

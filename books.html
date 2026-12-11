@@ -1,434 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Books | David Arthurian</title>
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-      --link:#7dd3fc;
-      --star:#facc15;
-    }
-
-    *{ box-sizing:border-box; }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(900px 600px at 80% 10%, rgba(125,211,252,0.12), transparent 60%),
-                  radial-gradient(900px 600px at 20% 90%, rgba(167,139,250,0.10), transparent 60%),
-                  var(--bg);
-      color:var(--text);
-      min-height:100vh;
-    }
-
-    a{ color:var(--link); text-decoration:none; }
-
-    header{
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(10px);
-      background: rgba(11,18,32,0.65);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
-    }
-
-    .nav{
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-    }
-
-    .brand{
-      font-weight:700;
-      color:var(--text);
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .brandLogo{
-      height:16px;
-      width:auto;
-      display:block;
-    }
-
-    nav{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-
-    .nav a{
-      color:var(--muted);
-      padding:8px 10px;
-      border-radius:10px;
-      border:1px solid transparent;
-    }
-
-    .nav a:hover,
-    .nav a.active{
-      color:var(--text);
-      border-color:var(--border);
-      background:rgba(255,255,255,0.03);
-    }
-
-    main{
-      max-width:1080px;
-      margin:0 auto;
-      padding:34px 18px 50px;
-    }
-
-    .pageTitle{
-      margin:0 0 8px 0;
-      font-size:clamp(1.8rem, 3vw, 2.2rem);
-      letter-spacing:-0.4px;
-    }
-
-    .subtitle{
-      margin:0 0 28px 0;
-      color:var(--muted);
-      line-height:1.5;
-    }
-
-    .yearSection{
-      margin-bottom:42px;
-    }
-
-    .yearHeader{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      margin-bottom:14px;
-    }
-
-    .yearHeader h2{
-      margin:0;
-      font-size:1.35rem;
-    }
-
-    .carouselWrap{
-      position:relative;
-      width:100%;
-    }
-
-    .carousel{
-      display:flex;
-      gap:16px;
-      overflow-x:auto;
-      scroll-snap-type:x mandatory;
-      scroll-behavior:smooth;
-      padding: 4px 38px 14px;
-    }
-
-    .carousel::-webkit-scrollbar{
-      height:8px;
-    }
-
-    .carousel::-webkit-scrollbar-thumb{
-      background:rgba(255,255,255,0.16);
-      border-radius:999px;
-    }
-
-    .scrollBtn{
-      position:absolute;
-      top:42%;
-      transform:translateY(-50%);
-      width:32px;
-      height:48px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(15,26,46,0.9);
-      color:var(--text);
-      cursor:pointer;
-      z-index:2;
-      font-size:1.35rem;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .scrollBtn:hover{
-      background:rgba(255,255,255,0.08);
-    }
-
-    .scrollBtn.left{ left:0; }
-    .scrollBtn.right{ right:0; }
-
-    .bookCard{
-      min-width:180px;
-      max-width:180px;
-      scroll-snap-align:start;
-      border:1px solid var(--border);
-      background:rgba(15,26,46,0.55);
-      border-radius:16px;
-      padding:14px;
-      transition:transform .12s ease, background .12s ease;
-      position:relative;
-    }
-
-    .bookCard:hover{
-      transform:translateY(-2px);
-      background:rgba(15,26,46,0.72);
-    }
-
-    .cover{
-      width:100%;
-      aspect-ratio:2 / 3;
-      border-radius:12px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,0.04);
-      object-fit:cover;
-      display:block;
-      margin-bottom:12px;
-    }
-
-    .bookTitle{
-      font-weight:700;
-      color:var(--text);
-      line-height:1.25;
-      margin-bottom:6px;
-    }
-
-    .author{
-      color:var(--muted);
-      font-size:0.9rem;
-      line-height:1.35;
-      margin-bottom:8px;
-    }
-
-    .rating{
-      color:var(--star);
-      font-size:0.95rem;
-      letter-spacing:1px;
-      margin-bottom:8px;
-    }
-
-    .status{
-      display:inline-block;
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:5px 8px;
-      color:var(--muted);
-      font-size:0.78rem;
-      background:rgba(255,255,255,0.03);
-    }
-
-    .thought{
-      position:absolute;
-      inset:14px;
-      border-radius:14px;
-      background:rgba(11,18,32,0.94);
-      border:1px solid var(--border);
-      color:var(--text);
-      padding:14px;
-      opacity:0;
-      pointer-events:none;
-      transition:opacity .15s ease;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      line-height:1.45;
-      font-size:0.9rem;
-    }
-
-    .bookCard:hover .thought{
-      opacity:1;
-    }
-
-    footer{
-      padding:18px;
-      border-top:1px solid var(--border);
-      background:rgba(11,18,32,0.55);
-    }
-
-    .footerInner{
-      max-width:1080px;
-      margin:0 auto;
-      color:var(--muted);
-      font-size:0.95rem;
-    }
-
-    @media(max-width:700px){
-      .bookCard{
-        min-width:150px;
-        max-width:150px;
-      }
-
-      .carousel{
-        padding-left:36px;
-        padding-right:36px;
-      }
-
-      .scrollBtn{
-        width:30px;
-        height:44px;
-      }
-    }
-  </style>
+  <meta name="description" content="David Arthurian’s reading shelf.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<header>
-  <div class="nav">
-    <div class="brand">
-      <img src="logo.png" alt="DWA Logo" class="brandLogo">
-      <span>David Arthurian</span>
+<body class="books" data-section="Books">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html" aria-current="page">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
     </div>
-
-    <nav aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="travel.html">Travel</a>
-      <a href="books.html" class="active">Books</a>
-      <a href="cats.html">Cats</a>
-      <a href="game.html">Fun</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <h1 class="pageTitle">Books</h1>
-  <p class="subtitle">
-    A running shelf of books I’ve been reading, organized by year with the most recent first.
-  </p>
-
-  <!-- 2026 -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>2026</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('books2026', -1)">‹</button>
-      <div class="carousel" id="books2026">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Reading</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Planned</div><div class="thought">One-liner thought goes here.</div></div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<div class="frame content"><div class="page-intro"><h1>Books</h1><p>My reading shelf.</p></div><section class="shelf"><h2>Reading notes</h2><p>No books have been added to the shelf yet.</p></section></div>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
       </div>
-      <button class="scrollBtn right" onclick="scrollBooks('books2026', 1)">›</button>
     </div>
-  </section>
-
-  <!-- 2025 -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>2025</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('books2025', -1)">‹</button>
-      <div class="carousel" id="books2025">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-      </div>
-      <button class="scrollBtn right" onclick="scrollBooks('books2025', 1)">›</button>
-    </div>
-  </section>
-
-  <!-- 2024 -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>2024</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('books2024', -1)">‹</button>
-      <div class="carousel" id="books2024">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-      </div>
-      <button class="scrollBtn right" onclick="scrollBooks('books2024', 1)">›</button>
-    </div>
-  </section>
-
-  <!-- 2023 -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>2023</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('books2023', -1)">‹</button>
-      <div class="carousel" id="books2023">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-      </div>
-      <button class="scrollBtn right" onclick="scrollBooks('books2023', 1)">›</button>
-    </div>
-  </section>
-
-  <!-- 2022 -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>2022</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('books2022', -1)">‹</button>
-      <div class="carousel" id="books2022">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★★</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★★☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Finished</div><div class="thought">One-liner thought goes here.</div></div>
-      </div>
-      <button class="scrollBtn right" onclick="scrollBooks('books2022', 1)">›</button>
-    </div>
-  </section>
-
-  <!-- Abandoned Books -->
-  <section class="yearSection">
-    <div class="yearHeader"><h2>Abandoned Books</h2></div>
-    <div class="carouselWrap">
-      <button class="scrollBtn left" onclick="scrollBooks('booksAbandoned', -1)">‹</button>
-      <div class="carousel" id="booksAbandoned">
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★☆☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★☆☆☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★☆☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★★★☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-        <div class="bookCard"><img class="cover" src="books/book-placeholder.png"><div class="bookTitle">Book Title Here</div><div class="author">Author Name</div><div class="rating">★☆☆☆☆</div><div class="status">Abandoned</div><div class="thought">Why I stopped reading it.</div></div>
-      </div>
-      <button class="scrollBtn right" onclick="scrollBooks('booksAbandoned', 1)">›</button>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="footerInner">
-    © <span id="year"></span> David Arthurian
-  </div>
-</footer>
-
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  function scrollBooks(id, direction){
-    const carousel = document.getElementById(id);
-    const amount = 420;
-    carousel.scrollBy({
-      left: direction * amount,
-      behavior: "smooth"
-    });
-  }
-</script>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>

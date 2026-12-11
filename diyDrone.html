@@ -1,100 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FPV Drone | David Arthurian</title>
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-    }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui;
-      background: var(--bg);
-      color: var(--text);
-      padding: 30px 18px;
-    }
-
-    .container{
-      max-width:900px;
-      margin:0 auto;
-    }
-
-    .navBack, .backBtn{
-      display:inline-block;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color:var(--text);
-      margin-bottom:20px;
-    }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:18px;
-      margin-bottom:28px;
-      background: rgba(255,255,255,0.03);
-    }
-
-    h3{ margin-top:0; }
-
-    p, li{
-      color: var(--muted);
-      line-height:1.6;
-    }
-
-    img, video{
-      width:100%;
-      border-radius:12px;
-      margin-top:12px;
-      border:1px solid var(--border);
-    }
-
-    .tagRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin:16px 0;
-    }
-
-    .tag{
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:0.9rem;
-      color: var(--muted);
-    }
-
-    .videoGrid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-    }
-
-    @media(max-width:700px){
-      .videoGrid{
-        grid-template-columns:1fr;
-      }
-    }
-
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FPV drone | David Arthurian</title>
+  <meta name="description" content="A custom drone with integrated power electronics and real-time stabilization.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<div class="container">
-
-<a href="projects.html" class="navBack">← Back to Projects</a>
-
-<h1>🚁 FPV Drone</h1>
+<body class="project-detail" data-section="Projects">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<article class="frame article"><a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+<h1>FPV drone</h1>
 
 <p>
 A custom-built First Person View (FPV) drone designed and assembled from individual components, providing hands-on experience with flight control systems, electronics integration, and real-time wireless video transmission.
@@ -110,7 +47,7 @@ A custom-built First Person View (FPV) drone designed and assembled from individ
 </div>
 
 <div class="card">
-<h3>Overview</h3>
+<h2>Overview</h2>
 <p>
 This project involved designing and assembling a fully functional FPV drone from individual hardware components. Instead of using a prebuilt kit, I selected and integrated each subsystem including the flight controller, motors, ESCs, camera, video transmitter, and receiver.
 </p>
@@ -118,12 +55,10 @@ This project involved designing and assembling a fully functional FPV drone from
 <p>
 The goal was to understand how each subsystem contributes to stable flight and real-time control, while also gaining experience troubleshooting hardware issues and tuning flight performance.
 </p>
-
-<img src="fpvDrone.png" alt="FPV Drone Build">
 </div>
 
 <div class="card">
-<h3>System Architecture</h3>
+<h2>System Architecture</h2>
 <p>
 The drone consists of multiple integrated subsystems working together in real time. The flight controller acts as the central processor, receiving input from the receiver and IMU sensors, then adjusting motor outputs to maintain stability and control.
 </p>
@@ -139,7 +74,7 @@ The drone consists of multiple integrated subsystems working together in real ti
 </div>
 
 <div class="card">
-<h3>Hardware Integration</h3>
+<h2>Hardware Integration</h2>
 <p>
 Building the drone required careful wiring, soldering, and power distribution across all components. Each ESC was connected to the flight controller and calibrated to ensure synchronized motor behavior.
 </p>
@@ -147,12 +82,10 @@ Building the drone required careful wiring, soldering, and power distribution ac
 <p>
 The FPV system allowed live video feed from the drone’s camera to a headset or monitor, enabling real-time piloting from the drone’s perspective.
 </p>
-
-<img src="fpvDroneComponents.png" alt="Drone Components">
 </div>
 
 <div class="card">
-<h3>Control System</h3>
+<h2>Control System</h2>
 <p>
 The flight controller uses sensor feedback from an onboard IMU (gyroscope + accelerometer) to maintain stability. A PID controller continuously adjusts motor speeds to stabilize pitch, roll, and yaw during flight.
 </p>
@@ -165,7 +98,7 @@ The flight controller uses sensor feedback from an onboard IMU (gyroscope + acce
 </div>
 
 <div class="card">
-<h3>Build Process</h3>
+<h2>Build Process</h2>
 <ul>
 <li>Selected and sourced individual drone components</li>
 <li>Soldered ESCs, power distribution, and connectors</li>
@@ -177,7 +110,7 @@ The flight controller uses sensor feedback from an onboard IMU (gyroscope + acce
 </div>
 
 <div class="card">
-<h3>Technical Challenges</h3>
+<h2>Technical Challenges</h2>
 <ul>
 <li>Balancing power distribution across components</li>
 <li>Debugging wiring and signal issues</li>
@@ -188,7 +121,7 @@ The flight controller uses sensor feedback from an onboard IMU (gyroscope + acce
 </div>
 
 <div class="card">
-<h3>Results</h3>
+<h2>Results</h2>
 <ul>
 <li>Successfully built a fully functional FPV drone</li>
 <li>Achieved stable flight and responsive controls</li>
@@ -197,15 +130,27 @@ The flight controller uses sensor feedback from an onboard IMU (gyroscope + acce
 </div>
 
 <div class="card">
-<h3>What I Learned</h3>
+<h2>What I Learned</h2>
 <p>
 This project gave me hands-on experience with embedded control systems, power electronics, and real-time feedback loops. It reinforced the importance of system-level thinking, where hardware, software, and control theory all interact to produce stable behavior.
 </p>
 </div>
 
 <a href="projects.html" class="backBtn">← Back to Projects</a>
-
-</div>
+</article>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>

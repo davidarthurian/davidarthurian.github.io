@@ -1,964 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | David Arthurian</title>
-
-  <meta
-    name="description"
-    content="About David Arthurian — electrical engineer specializing in spacecraft power systems, power electronics, and integration & test."
-  />
-
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="logo-favicon-192.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="logo-favicon-192.png">
-  <link rel="icon" sizes="192x192" href="logo-favicon-192.png">
-  <link rel="icon" sizes="512x512" href="logo-favicon-512.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="logo-favicon-512.png">
-
-  <style>
-
-    /* =========================
-       COLORS
-       ========================= */
-
-    :root{
-      --bg:#0b1220;
-      --panel:#0f1a2e;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-      --link:#7dd3fc;
-      --linkHover:#a5f3fc;
-    }
-
-
-    /* =========================
-       GLOBAL
-       ========================= */
-
-    *{
-      box-sizing:border-box;
-    }
-
-    body{
-      margin:0;
-
-      font-family:
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        Segoe UI,
-        Roboto,
-        Arial;
-
-      background:
-        radial-gradient(
-          900px 600px at 80% 10%,
-          rgba(125,211,252,0.12),
-          transparent 60%
-        ),
-        radial-gradient(
-          900px 600px at 20% 90%,
-          rgba(167,139,250,0.10),
-          transparent 60%
-        ),
-        var(--bg);
-
-      color:var(--text);
-
-      min-height:100vh;
-
-      display:flex;
-      flex-direction:column;
-    }
-
-    a{
-      color:var(--link);
-      text-decoration:none;
-    }
-
-    a:hover{
-      color:var(--linkHover);
-    }
-
-
-    /* =========================
-       HEADER / NAVIGATION
-       ========================= */
-
-    header{
-      position:sticky;
-      top:0;
-
-      backdrop-filter:blur(10px);
-
-      background:rgba(11,18,32,0.65);
-
-      border-bottom:1px solid var(--border);
-
-      z-index:10;
-    }
-
-    .nav{
-      max-width:980px;
-
-      margin:0 auto;
-
-      padding:14px 18px;
-
-      display:flex;
-
-      align-items:center;
-
-      justify-content:space-between;
-
-      gap:12px;
-    }
-
-    .brand{
-      display:flex;
-
-      align-items:center;
-
-      gap:10px;
-
-      font-weight:700;
-
-      color:var(--text);
-
-      letter-spacing:0.2px;
-    }
-
-    .brandLogo{
-      height:16px;
-
-      width:auto;
-
-      display:block;
-    }
-
-    nav{
-      display:flex;
-
-      gap:14px;
-
-      flex-wrap:wrap;
-
-      justify-content:flex-end;
-    }
-
-    .nav a{
-      color:var(--muted);
-
-      padding:8px 10px;
-
-      border-radius:10px;
-
-      border:1px solid transparent;
-    }
-
-    .nav a:hover{
-      color:var(--text);
-
-      border-color:var(--border);
-
-      background:rgba(255,255,255,0.03);
-    }
-
-
-    /* =========================
-       MAIN CONTENT
-       ========================= */
-
-    main{
-      flex:1;
-
-      max-width:980px;
-
-      width:100%;
-
-      margin:0 auto;
-
-      padding:34px 18px 30px;
-    }
-
-
-    /* =========================
-       ABOUT / HERO
-       ========================= */
-
-    .hero{
-      border:1px solid var(--border);
-
-      background:rgba(15,26,46,0.55);
-
-      border-radius:22px;
-
-      padding:22px;
-
-      box-shadow:0 18px 60px rgba(0,0,0,0.35);
-    }
-
-    h1{
-      margin:0 0 8px 0;
-
-      font-size:clamp(1.8rem, 3vw, 2.3rem);
-
-      letter-spacing:-0.4px;
-    }
-
-    .subtitle{
-      margin:0 0 14px 0;
-
-      color:var(--muted);
-
-      font-size:1.05rem;
-
-      max-width:88ch;
-
-      line-height:1.55;
-    }
-
-
-    /* =========================
-       BUTTONS
-       ========================= */
-
-    .btnRow{
-      display:flex;
-
-      gap:10px;
-
-      flex-wrap:wrap;
-
-      margin-top:14px;
-    }
-
-    .btn{
-      display:inline-flex;
-
-      align-items:center;
-
-      justify-content:center;
-
-      gap:8px;
-
-      padding:10px 12px;
-
-      border-radius:12px;
-
-      border:1px solid var(--border);
-
-      background:rgba(255,255,255,0.03);
-
-      color:var(--text);
-
-      font-weight:700;
-
-      transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    .btn:hover{
-      background:rgba(255,255,255,0.06);
-
-      border-color:rgba(125,211,252,0.35);
-
-      color:var(--text);
-
-      transform:translateY(-1px);
-    }
-
-    .btn svg{
-      width:18px;
-
-      height:18px;
-
-      flex-shrink:0;
-    }
-
-
-    /* =========================
-       SECTIONS
-       ========================= */
-
-    .section{
-      margin-top:16px;
-
-      border:1px solid var(--border);
-
-      background:rgba(15,26,46,0.45);
-
-      border-radius:18px;
-
-      padding:18px;
-    }
-
-    .sectionTitle{
-      margin:0 0 10px 0;
-
-      font-size:1.05rem;
-
-      letter-spacing:0.2px;
-    }
-
-
-    /* =========================
-       STACKED CARDS
-       ========================= */
-
-    .cards{
-      display:grid;
-
-      grid-template-columns:1fr;
-
-      gap:12px;
-    }
-
-    .card{
-      border:1px solid var(--border);
-
-      background:rgba(255,255,255,0.03);
-
-      border-radius:16px;
-
-      padding:14px;
-    }
-
-    .cardTop{
-      display:flex;
-
-      justify-content:space-between;
-
-      gap:10px;
-
-      flex-wrap:wrap;
-
-      margin-bottom:6px;
-    }
-
-    .cardTitle{
-      font-weight:800;
-    }
-
-    .cardMeta{
-      color:var(--muted);
-
-      font-size:0.95rem;
-    }
-
-    .cardBody{
-      color:var(--muted);
-
-      line-height:1.5;
-    }
-
-
-    /* =========================
-       SKILL PILLS
-       ========================= */
-
-    .tagGrid{
-      display:flex;
-
-      flex-wrap:wrap;
-
-      gap:10px;
-    }
-
-    .pill{
-      display:inline-flex;
-
-      padding:8px 10px;
-
-      border-radius:999px;
-
-      border:1px solid var(--border);
-
-      background:rgba(255,255,255,0.03);
-
-      color:var(--muted);
-
-      font-size:0.95rem;
-    }
-
-
-    /* =========================
-       FOOTER
-       ========================= */
-
-    footer{
-      padding:18px;
-
-      border-top:1px solid var(--border);
-
-      background:rgba(11,18,32,0.55);
-    }
-
-    .footerInner{
-      max-width:980px;
-
-      margin:0 auto;
-
-      display:flex;
-
-      justify-content:space-between;
-
-      align-items:center;
-
-      gap:12px;
-
-      flex-wrap:wrap;
-    }
-
-    .small{
-      color:var(--muted);
-
-      font-size:0.95rem;
-    }
-
-
-    /* =========================
-       MOBILE
-       ========================= */
-
-    @media (max-width:600px){
-
-      .nav{
-        align-items:flex-start;
-      }
-
-      nav{
-        gap:5px;
-      }
-
-      .nav a{
-        padding:6px 7px;
-      }
-
-      main{
-        padding-top:24px;
-      }
-
-      .cardTop{
-        flex-direction:column;
-
-        gap:3px;
-      }
-    }
-
-  </style>
+  <meta name="description" content="David Arthurian’s experience, education, skills, résumé, and contact details.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-
-<body>
-
-
-  <!-- =========================
-       HEADER
-       ========================= -->
-
-  <header>
-
-    <div class="nav">
-
-      <div class="brand">
-
-        <img
-          src="logo.png"
-          class="brandLogo"
-          alt="David Arthurian Logo"
-        />
-
-        <span>David Arthurian</span>
-
-      </div>
-
-
-      <nav aria-label="Primary">
-
-        <a href="index.html">
-          Home
-        </a>
-
-        <a
-          href="about.html"
-          style="
-            color:var(--text);
-            border-color:var(--border);
-            background:rgba(255,255,255,0.03);
-          "
-        >
-          About
-        </a>
-
-        <a href="projects.html">
-          Projects
-        </a>
-
-        <a href="travel.html">
-          Travel
-        </a>
-
-        <a href="cats.html">
-          Cats
-        </a>
-
-        <a href="game.html">
-          Fun
-        </a>
-
+<body class="about" data-section="About">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
       </nav>
-
     </div>
-
   </header>
-
-
-
-  <!-- =========================
-       MAIN
-       ========================= -->
-
-  <main>
-
-
-    <!-- =========================
-         ABOUT
-         ========================= -->
-
-    <section class="hero">
-
-      <h1>
-        About
-      </h1>
-
-
-      <p class="subtitle">
-
-        Electrical engineer specializing in high-reliability power systems,
-        spacecraft integration, and power electronics. Currently working on
-        Blue Ring at Blue Origin while pursuing an M.S. in Electrical & Computer
-        Engineering at Georgia Tech. This page is a quick overview of my
-        experience, skills, and ways to reach me.
-
-      </p>
-
-
-      <!-- BUTTONS -->
-
-      <div class="btnRow">
-
-
-        <!-- EMAIL BUTTON -->
-
-        <a
-          class="btn"
-          href="mailto:davidwarthurian@ieee.org"
-        >
-
-          Email Me
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-
-            <rect
-              x="3"
-              y="5"
-              width="18"
-              height="14"
-              rx="2"
-            ></rect>
-
-            <polyline
-              points="3 7 12 13 21 7"
-            ></polyline>
-
-          </svg>
-
-        </a>
-
-
-
-        <!-- RESUME DOWNLOAD BUTTON -->
-
-        <a
-          class="btn"
-          href="David%20Arthurian%20Resume.pdf"
-          download="David Arthurian Resume.pdf"
-          aria-label="Download David Arthurian Resume"
-        >
-
-          My Resume
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M12 3v12"
-            ></path>
-
-            <polyline
-              points="7 10 12 15 17 10"
-            ></polyline>
-
-            <path
-              d="M5 21h14"
-            ></path>
-
-          </svg>
-
-        </a>
-
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         EXPERIENCE
-         ========================= -->
-
-    <section class="section">
-
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<div class="frame content"><div class="bio-intro"><div><h1>About David</h1>
+<p class="intro-text">I’m an electrical engineer specializing in high-reliability power systems, spacecraft integration, and power electronics.</p>
+<p>I work on Blue Ring at Blue Origin while pursuing an M.S. in Electrical &amp; Computer Engineering at Georgia Tech.</p>
+<div class="hero-actions"><a class="action" href="mailto:davidwarthurian@ieee.org">Email me <span aria-hidden="true">↗</span></a>
+<a class="text-link" href="David%20Arthurian%20Resume.pdf" download="David Arthurian Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a></div></div>
+<img src="assets/media/david.webp" alt="David Arthurian" width="680" height="638"></div>
+<section class="section">
       <h2 class="sectionTitle">
         Experience
       </h2>
-
-
       <div class="cards">
-
-
-        <!-- BLUE ORIGIN -->
-
         <div class="card">
-
           <div class="cardTop">
-
             <div class="cardTitle">
               Electrical Engineer II @ Blue Origin
             </div>
-
             <div class="cardMeta">
               June 2026 – Present
             </div>
-
           </div>
-
-
           <div class="cardBody">
-
             Electrical engineer on Blue Ring focused on spacecraft power systems,
             hardware-in-the-loop integration and test, power electronics qualification,
             power budgeting, and next-generation solar array architecture.
-
           </div>
-
         </div>
-
-
-
-        <!-- NORTHROP GRUMMAN -->
-
         <div class="card">
-
           <div class="cardTop">
-
             <div class="cardTitle">
               Electrical Engineer @ Northrop Grumman Space
             </div>
-
             <div class="cardMeta">
               May 2025 – June 2026
             </div>
-
           </div>
-
-
           <div class="cardBody">
-
             Cognizant Engineer for the Electrical Power Subsystem on NASA's HALO
             spacecraft, supporting power distribution hardware, spacecraft integration,
             verification, anomaly resolution, and EPS development.
-
           </div>
-
         </div>
-
-
-
-        <!-- SEMPRA -->
-
         <div class="card">
-
           <div class="cardTop">
-
             <div class="cardTitle">
               Systems Engineer @ Sempra Energy
             </div>
-
             <div class="cardMeta">
               June 2023 – May 2025
             </div>
-
           </div>
-
-
           <div class="cardBody">
-
             Designed and supported high-reliability energy infrastructure,
             SCADA-based monitoring systems, instrumentation and controls,
             and engineering emergency-response tools.
-
           </div>
-
         </div>
-
-
       </div>
-
     </section>
-
-
-
-    <!-- =========================
-         EDUCATION
-         ========================= -->
-
     <section class="section">
-
       <h2 class="sectionTitle">
         Education
       </h2>
-
-
       <div class="cards">
-
-
-        <!-- GEORGIA TECH -->
-
         <div class="card">
-
           <div class="cardTop">
-
             <div class="cardTitle">
               M.S. Electrical & Computer Engineering @ Georgia Institute of Technology
             </div>
-
             <div class="cardMeta">
               Expected Fall 2027
             </div>
-
           </div>
-
-
           <div class="cardBody">
-
             Graduate studies in electrical and computer engineering with interests
             in power systems, electronics, embedded systems, and spacecraft applications.
-
           </div>
-
         </div>
-
-
-
-        <!-- UCLA -->
-
         <div class="card">
-
           <div class="cardTop">
-
             <div class="cardTitle">
               B.S. Electrical Engineering @ University of California, Los Angeles
             </div>
-
             <div class="cardMeta">
               Graduated June 2024
             </div>
-
           </div>
-
-
           <div class="cardBody">
-
             Focused on embedded systems. IEEE Member and HKN ECE Society member.
-
           </div>
-
         </div>
-
-
       </div>
-
     </section>
-
-
-
-    <!-- =========================
-         SKILLS
-         ========================= -->
-
     <section class="section">
-
       <h2 class="sectionTitle">
         Skills
       </h2>
-
-
       <div class="tagGrid">
-
         <span class="pill">
           Power Systems
         </span>
-
         <span class="pill">
           Power Electronics
         </span>
-
         <span class="pill">
           Spacecraft EPS
         </span>
-
         <span class="pill">
           Hardware-in-the-Loop
         </span>
-
         <span class="pill">
           Integration & Test
         </span>
-
         <span class="pill">
           Python
         </span>
-
         <span class="pill">
           MATLAB
         </span>
-
         <span class="pill">
           C/C++
         </span>
-
         <span class="pill">
           Verilog
         </span>
-
         <span class="pill">
           VHDL
         </span>
-
         <span class="pill">
           Git
         </span>
-
         <span class="pill">
           OpenC3
         </span>
-
         <span class="pill">
           LTSpice
         </span>
-
         <span class="pill">
           Altium
         </span>
-
         <span class="pill">
           OrCAD
         </span>
-
         <span class="pill">
           PCB Design
         </span>
-
         <span class="pill">
           Simulink
         </span>
-
         <span class="pill">
           Oscilloscopes
         </span>
-
         <span class="pill">
           Power Analyzers
         </span>
-
         <span class="pill">
           SCADA
         </span>
-
       </div>
-
-    </section>
-
-
+    </section></div>
   </main>
-
-
-
-  <!-- =========================
-       FOOTER
-       ========================= -->
-
-  <footer>
-
-    <div class="footerInner">
-
-      <div class="small">
-
-        © <span id="year"></span> David Arthurian
-
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
       </div>
-
-
-      <div
-        class="small"
-        id="lastUpdated"
-      >
-
-        Site last updated on 09/07/2026
-
-      </div>
-
     </div>
-
   </footer>
-
-
-
-  <!-- =========================
-       JAVASCRIPT
-       ========================= -->
-
-  <script>
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-  </script>
-
+  <!-- /site-footer -->
 
 </body>
 </html>

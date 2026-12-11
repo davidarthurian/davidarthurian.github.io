@@ -1,117 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RF Signal Detection System | David Arthurian</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF signal detection | David Arthurian</title>
+  <meta name="description" content="An RTL-SDR and Python pipeline for detecting and classifying live radio signals.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
   <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-      --card:rgba(255,255,255,0.03);
-      --card2:rgba(255,255,255,0.05);
-      --accent:#8ab4ff;
-      --accent2:#7ee787;
-      --accent3:#f2cc60;
-    }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 30px 18px;
-    }
-
-    .container{
-      max-width:900px;
-      margin:0 auto;
-    }
-
-    .navBack, .repoBtn, .backBtn{
-      display:inline-block;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color:var(--text);
-      margin-bottom:20px;
-      transition: 0.2s ease;
-    }
-
-    .navBack:hover, .repoBtn:hover, .backBtn:hover{
-      background: rgba(255,255,255,0.06);
-    }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:18px;
-      margin-bottom:28px;
-      background: var(--card);
-    }
-
-    h1, h2, h3{
-      margin-top:0;
-    }
-
-    p, li{
-      color: var(--muted);
-      line-height:1.6;
-    }
-
-    img, video{
-      width:100%;
-      border-radius:12px;
-      margin-top:12px;
-      border:1px solid var(--border);
-    }
-
-    .heroImg{
-      width: 60%;
-      max-width: 500px;
-      display: block;
-      margin: 16px auto;
-    }
-
-    .tagRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin:16px 0;
-    }
-
-    .tag{
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:0.9rem;
-      color: var(--muted);
-      background: rgba(255,255,255,0.03);
-    }
-
-    pre{
-      background: rgba(0,0,0,0.30);
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:14px;
-      overflow-x:auto;
-      color:var(--text);
-      line-height:1.5;
-    }
-
-    code{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size:0.92rem;
-    }
-
-    /* --- RF block diagram styling --- */
-    .diagramWrap{
+.diagramWrap{
       margin-top: 18px;
-      border:1px solid var(--border);
+      border:1px solid var(--line);
       border-radius:16px;
       padding:20px 14px;
       background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
@@ -120,7 +19,7 @@
     .diagramTitle{
       text-align:center;
       margin-bottom:18px;
-      color:var(--text);
+      color:var(--ink);
       font-weight:700;
       letter-spacing:0.2px;
     }
@@ -135,22 +34,22 @@
     .diagramBox{
       width:min(560px, 100%);
       text-align:center;
-      border:1px solid var(--border);
+      border:1px solid var(--line);
       border-radius:14px;
       padding:14px 16px;
-      background: var(--card2);
+      background: var(--paper);
       box-shadow: 0 6px 18px rgba(0,0,0,0.12);
     }
 
     .diagramBox strong{
       display:block;
-      color:var(--text);
+      color:var(--ink);
       font-size:1rem;
       margin-bottom:4px;
     }
 
     .diagramBox span{
-      color:var(--muted);
+      color:var(--secondary);
       font-size:0.92rem;
       line-height:1.5;
     }
@@ -186,21 +85,21 @@
     }
 
     .branchBox{
-      border:1px solid var(--border);
+      border:1px solid var(--line);
       border-radius:14px;
       padding:14px 14px;
-      background: var(--card2);
+      background: var(--paper);
       text-align:center;
     }
 
     .branchBox strong{
       display:block;
-      color:var(--text);
+      color:var(--ink);
       margin-bottom:4px;
     }
 
     .branchBox span{
-      color:var(--muted);
+      color:var(--secondary);
       font-size:0.92rem;
       line-height:1.5;
     }
@@ -249,15 +148,31 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<div class="container">
-
-<a href="projects.html" class="navBack">← Back to Projects</a>
-
-<h1>📡 RF Signal Detection System | SDR Pipeline</h1>
+<body class="project-detail" data-section="Projects">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<article class="frame article"><a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+<h1>RF signal detection</h1>
 
 <p>
 A real-time RF signal detection project using an RTL-SDR, Python, FFT-based spectrum analysis, threshold detection, clustering, CSV logging, and persistent signal analysis. This project serves as the software reference model for a future FPGA-accelerated signal processing engine.
@@ -274,12 +189,12 @@ A real-time RF signal detection project using an RTL-SDR, Python, FFT-based spec
   <div class="tag">Data Logging</div>
 </div>
 
-<a class="repoBtn" href="https://github.com/YOUR_USERNAME/YOUR_REPO_NAME" target="_blank">
+<a class="repoBtn" href="https://github.com/davidarthurian/RF-Project" target="_blank" rel="noopener">
 View Code on GitHub ↗
 </a>
 
 <div class="card">
-  <h3>Overview</h3>
+  <h2>Overview</h2>
   <p>
     This project is a real-time RF sensing pipeline built around a Nooelec NESDR SMArt v5 software-defined radio. The system captures live IQ samples from the SDR, computes a frequency-domain power spectrum using the FFT, detects signal candidates above a dynamic noise threshold, clusters nearby FFT bins into signal regions, merges duplicate detections, and logs RF activity to a CSV file for persistence analysis.
   </p>
@@ -287,11 +202,11 @@ View Code on GitHub ↗
     I first validated the DSP pipeline using simulated IQ signals, then swapped the input source to live SDR hardware without rewriting the processing chain. This gave the project a clean modular structure and made the hardware integration straightforward.
   </p>
 
-  <img class="heroImg" src="rfProjectHero.jpeg">
+  <img loading="lazy" decoding="async" class="heroImg" src="rfProjectHero.jpeg" alt="Software-defined radio test setup">
 </div>
 
 <div class="card">
-  <h3>Project Goals</h3>
+  <h2>Project Goals</h2>
   <ul>
     <li>Build a real RF signal detection system using an RTL-SDR</li>
     <li>Capture and process live IQ samples from an antenna</li>
@@ -304,7 +219,7 @@ View Code on GitHub ↗
 </div>
 
 <div class="card">
-  <h3>System Architecture</h3>
+  <h2>System Architecture</h2>
   <p>
     The system is structured as a modular DSP pipeline. The antenna receives RF energy from nearby transmitters, the RTL-SDR downconverts and digitizes the signal, and the Python pipeline analyzes the resulting IQ samples.
   </p>
@@ -380,7 +295,7 @@ View Code on GitHub ↗
 </div>
 
 <div class="card">
-  <h3>Hardware Setup</h3>
+  <h2>Hardware Setup</h2>
   <p>
     The hardware setup uses a Nooelec NESDR SMArt v5 RTL-SDR dongle, a USB extension cable, an SMA antenna base, and interchangeable antennas. The SDR is connected to a MacBook and controlled through Python and RTL-SDR command-line tools.
   </p>
@@ -393,11 +308,11 @@ View Code on GitHub ↗
     <li>Python virtual environment on macOS</li>
   </ul>
 
-  <img src="rfHardwareSetup.jpeg">
+  <img loading="lazy" decoding="async" src="rfHardwareSetup.jpeg" alt="USB radio receiver and antenna">
 </div>
 
 <div class="card">
-  <h3>Software Pipeline</h3>
+  <h2>Software Pipeline</h2>
   <p>
     The project is split into multiple Python modules so each part of the system has a specific responsibility.
   </p>
@@ -416,7 +331,7 @@ View Code on GitHub ↗
 </div>
 
 <div class="card">
-  <h3>Live Spectrum Detection</h3>
+  <h2>Live Spectrum Detection</h2>
   <p>
     The SDR was tuned around the FM broadcast band. With a center frequency of 100 MHz and a 2.4 MS/s sample rate, the system analyzed roughly a 2.4 MHz slice of spectrum from about 98.8 MHz to 101.2 MHz.
   </p>
@@ -424,11 +339,11 @@ View Code on GitHub ↗
     The plot below shows the power spectrum from a live SDR capture. The blue trace is relative RF power, the red dashed line is the detection threshold, and the orange vertical lines mark detected signal centers.
   </p>
 
-  <img src="rfSpectrumDetection.png">
+  <img loading="lazy" decoding="async" src="rfSpectrumDetection.png" alt="Spectrum plot with detected radio signals">
 </div>
 
 <div class="card">
-  <h3>Example Terminal Output</h3>
+  <h2>Example Terminal Output</h2>
   <p>
     After tuning the SDR and running the detection pipeline, the system produced live detections showing absolute frequency, offset from the SDR center frequency, estimated bandwidth, FFT bin width, relative peak power, and timestamp.
   </p>
@@ -444,7 +359,7 @@ Signal at 100.314 MHz | Offset: 0.314 MHz | BW: 18.08 kHz | Width: 4 bins | Peak
 </div>
 
 <div class="card">
-  <h3>Persistent Signal Analysis</h3>
+  <h2>Persistent Signal Analysis</h2>
   <p>
     After logging detections to CSV, I wrote an analysis script to group repeated detections over time. The system identified two persistent RF regions near 99.9 MHz and 100.3 MHz. These are likely FM broadcast signals within the local RF environment.
   </p>
@@ -455,11 +370,11 @@ Signal at 100.314 MHz | Offset: 0.314 MHz | BW: 18.08 kHz | Width: 4 bins | Peak
            100.303612          49            10          31.542159          71.720043          79.204590
             99.899290          54            10          27.125888          70.277979          74.629333</code></pre>
 
-  <img src="rfCsvAnalysis.png">
+  <img loading="lazy" decoding="async" src="rfCsvAnalysis.png" alt="Analysis of logged radio detections">
 </div>
 
 <div class="card">
-  <h3>FM Receiver Experiment</h3>
+  <h2>FM Receiver Experiment</h2>
   <p>
     After detecting persistent FM-band signals, I added an experimental FM receiver mode. This allowed the SDR to tune to public FM broadcast stations and demodulate audio. I tested this on stations such as WAMU 88.5 FM and confirmed that the system could receive intelligible speech, although audio quality depended heavily on antenna placement, gain, and signal strength.
   </p>
@@ -467,11 +382,11 @@ Signal at 100.314 MHz | Offset: 0.314 MHz | BW: 18.08 kHz | Width: 4 bins | Peak
     This feature helped connect the spectrum detection output to real-world RF signals. The same antenna and SDR used for detection were also able to receive broadcast audio.
   </p>
 
-  <img src="fmReceiverTest.jpeg">
+  <img loading="lazy" decoding="async" src="fmReceiverTest.jpeg" alt="FM receiver experiment">
 </div>
 
 <div class="card">
-  <h3>Technical Challenges</h3>
+  <h2>Technical Challenges</h2>
   <ul>
     <li>Configuring RTL-SDR libraries and Python bindings on macOS</li>
     <li>Handling SDR USB read errors and device lockups</li>
@@ -484,7 +399,7 @@ Signal at 100.314 MHz | Offset: 0.314 MHz | BW: 18.08 kHz | Width: 4 bins | Peak
 </div>
 
 <div class="card">
-  <h3>Results</h3>
+  <h2>Results</h2>
   <ul>
     <li>Built a working real-time RF detection pipeline using live SDR data</li>
     <li>Detected persistent signal regions in the FM broadcast band</li>
@@ -496,7 +411,7 @@ Signal at 100.314 MHz | Offset: 0.314 MHz | BW: 18.08 kHz | Width: 4 bins | Peak
 </div>
 
 <div class="card">
-  <h3>Connection to FPGA Acceleration</h3>
+  <h2>Connection to FPGA Acceleration</h2>
   <p>
     This project serves as the software baseline for a future FPGA-accelerated signal processing engine. The most computationally important portion of the current pipeline is the DSP stage: converting IQ samples into a power spectrum, detecting threshold crossings, and identifying frequency regions of interest.
   </p>
@@ -512,7 +427,7 @@ IQ Samples → FPGA FFT/Power/Detection Engine → Host-side Logging + Visualiza
 </div>
 
 <div class="card">
-  <h3>What I Learned</h3>
+  <h2>What I Learned</h2>
   <p>
     This project taught me how to connect RF hardware, digital signal processing, and software architecture into one working system. I learned how SDRs represent RF signals as IQ samples, how FFTs reveal frequency-domain activity, how to design a threshold-based detector, and how to turn noisy raw detections into cleaner signal objects through clustering and merging.
   </p>
@@ -522,8 +437,20 @@ IQ Samples → FPGA FFT/Power/Detection Engine → Host-side Logging + Visualiza
 </div>
 
 <a href="projects.html" class="backBtn">← Back to Projects</a>
-
-</div>
+</article>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>

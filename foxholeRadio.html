@@ -1,110 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foxhole Radio | David Arthurian</title>
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-    }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(900px 600px at 80% 10%, rgba(125,211,252,0.12), transparent 60%),
-                  radial-gradient(900px 600px at 20% 90%, rgba(167,139,250,0.10), transparent 60%),
-                  var(--bg);
-      color:var(--text);
-      padding:30px 18px;
-    }
-
-    .container{
-      max-width:900px;
-      margin:0 auto;
-    }
-
-    .navBack, .backBtn{
-      display:inline-block;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color:var(--text);
-      margin-bottom:20px;
-      font-weight:600;
-    }
-
-    .navBack:hover, .backBtn:hover{
-      background:rgba(255,255,255,0.05);
-    }
-
-    h1{
-      color:var(--text);
-      margin-bottom:8px;
-    }
-
-    .subtitle{
-      color:var(--muted);
-      line-height:1.5;
-      margin-bottom:20px;
-    }
-
-    .tagRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin:16px 0 24px;
-    }
-
-    .tag{
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:0.9rem;
-      color:var(--muted);
-      background:rgba(255,255,255,0.03);
-    }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:18px;
-      margin-bottom:28px;
-      background:rgba(255,255,255,0.03);
-    }
-
-    h3{
-      margin-top:0;
-      color:var(--text);
-    }
-
-    p, li{
-      color:var(--muted);
-      line-height:1.65;
-    }
-
-    img{
-      width:100%;
-      border-radius:12px;
-      margin-top:12px;
-      border:1px solid var(--border);
-      background:#05070d;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foxhole radio | David Arthurian</title>
+  <meta name="description" content="A passive AM receiver built from a coil, a diode, and a few everyday materials.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<div class="container">
-
-<a href="projects.html" class="navBack">← Back to Projects</a>
-
-<h1>📻 Foxhole Radio</h1>
+<body class="project-detail" data-section="Projects">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<article class="frame article"><a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+<h1>Foxhole radio</h1>
 
 <p class="subtitle">
   A high school electronics project where I built a simple passive AM radio receiver using basic materials, a 3D-printed structure, and no external power source.
@@ -120,7 +47,7 @@
 </div>
 
 <div class="card">
-  <h3>Overview</h3>
+  <h2>Overview</h2>
   <p>
     This project was a homemade foxhole radio I built in high school. The goal was to create a simple radio receiver using basic materials and analog electronics principles. The build used a 3D-printed structure, enameled wire, tinfoil, a diode, springs, a paperclip, and a piezoelectric ear speaker.
   </p>
@@ -128,11 +55,11 @@
     The radio worked as a passive receiver, meaning it did not require a battery or powered amplifier. Instead, it relied on the energy from nearby AM radio signals and used a simple detector circuit to convert the received signal into audible sound.
   </p>
 
-  <img src="foxholeRadio.png" alt="Foxhole radio project">
+  <img loading="lazy" decoding="async" src="foxholeRadio.png" alt="Foxhole radio project">
 </div>
 
 <div class="card">
-  <h3>How It Worked</h3>
+  <h2>How It Worked</h2>
   <p>
     A foxhole radio is a very simple crystal-radio-style receiver. The coil of enameled wire acts as an inductor and helps tune into radio-frequency signals. The diode acts as a detector, rectifying the AM signal so the audio portion can be heard through the piezoelectric ear speaker.
   </p>
@@ -142,7 +69,7 @@
 </div>
 
 <div class="card">
-  <h3>Materials Used</h3>
+  <h2>Materials Used</h2>
   <ul>
     <li>3D-printed frame / structure</li>
     <li>Enameled copper wire for the coil</li>
@@ -154,7 +81,7 @@
 </div>
 
 <div class="card">
-  <h3>Technical Breakdown</h3>
+  <h2>Technical Breakdown</h2>
   <p>
     The circuit demonstrated the basics of radio reception: antenna coupling, resonance/tuning, rectification, and audio output. Even though the design was simple, it introduced me to how electromagnetic signals can be received and converted into sound using only passive components.
   </p>
@@ -162,12 +89,12 @@
     The diode was one of the key components because it allowed the radio to demodulate the AM signal. The piezoelectric ear speaker was useful because it could produce audible sound from a very small signal without needing a powered amplifier.
   </p>
   
-  <img src="foxholeRadioDiagram.png" alt="Foxhole radio project">
+  <img loading="lazy" decoding="async" src="foxholeRadioDiagram.png" alt="Foxhole radio project">
 
 </div>
 
 <div class="card">
-  <h3>What I Learned</h3>
+  <h2>What I Learned</h2>
   <ul>
     <li>How simple radios can work without batteries or external power.</li>
     <li>How a coil, diode, and speaker can form a basic signal-receiving circuit.</li>
@@ -178,15 +105,27 @@
 </div>
 
 <div class="card">
-  <h3>Reflection</h3>
+  <h2>Reflection</h2>
   <p>
     This project was an early introduction to analog electronics and signal reception. It helped me see that engineering does not always require complex components or advanced tools; even simple materials can demonstrate important concepts like resonance, rectification, and electromagnetic communication.
   </p>
 </div>
 
 <a href="projects.html" class="backBtn">← Back to Projects</a>
-
-</div>
+</article>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>

@@ -1,95 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Railgun Rampage | David Arthurian</title>
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --text:#e6edf7;
-      --muted:#9fb0c6;
-      --border:rgba(255,255,255,0.10);
-    }
-
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui;
-      background: var(--bg);
-      color: var(--text);
-      padding: 30px 18px;
-    }
-
-    .container{
-      max-width:900px;
-      margin:0 auto;
-    }
-
-    .navBack, .repoBtn, .backBtn{
-      display:inline-block;
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      text-decoration:none;
-      color:var(--text);
-      margin-bottom:20px;
-    }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:18px;
-      margin-bottom:28px;
-      background: rgba(255,255,255,0.03);
-    }
-
-    h3{ margin-top:0; }
-
-    p, li{
-      color: var(--muted);
-      line-height:1.6;
-    }
-
-    img, video{
-      width:100%;
-      border-radius:12px;
-      margin-top:12px;
-      border:1px solid var(--border);
-    }
-
-    .heroImg{
-      width: 60%;
-      max-width: 500px;
-      display: block;
-      margin: 16px auto; /* centers it */
-    }
-
-    .tagRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin:16px 0;
-    }
-
-    .tag{
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:0.9rem;
-      color: var(--muted);
-    }
-
-  </style>
+  <meta name="description" content="A multiplayer arcade game with custom controllers, computer vision, and gesture input.">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-favicon-192.png">
+  <link rel="apple-touch-icon" href="logo-favicon-512.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-
-<div class="container">
-
-<a href="projects.html" class="navBack">← Back to Projects</a>
-
-<h1>🎮 Railgun Rampage | Embedded System Multiplayer Game</h1>
+<body class="project-detail" data-section="Projects">
+  <!-- site-header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html"><span class="monogram" aria-hidden="true">DA</span> David Arthurian</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="travel.html">Travel</a>
+        <a href="cats.html">Cats</a>
+        <a href="books.html">Books</a>
+        <a href="game.html">Fun</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+  <main id="main" tabindex="-1">
+<article class="frame article"><a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+<h1>Railgun Rampage</h1>
 
 <p>
 A UCLA senior embedded systems project combining computer vision, speech recognition, gesture recognition, WebSocket networking, hardware controllers, and a Unity multiplayer game.
@@ -106,12 +48,12 @@ A UCLA senior embedded systems project combining computer vision, speech recogni
   <div class="tag">Speech Recognition</div>
 </div>
 
-<a class="repoBtn" href="https://github.com/davidarthurian/Railgun-Rampage-Video-Game" target="_blank">
+<a class="repoBtn" href="https://github.com/davidarthurian/Railgun-Rampage-Video-Game" target="_blank" rel="noopener">
 View Code on GitHub ↗
 </a>
 
 <div class="card">
-<h3>Overview</h3>
+<h2>Overview</h2>
 <p>
 Railgun Rampage was my embedded systems senior project at UCLA. My team of three built a multiplayer arcade-style shooter game where up to four players used custom railgun controllers to aim, shoot, reload, and interact with a Unity game environment.
 </p>
@@ -119,11 +61,11 @@ Railgun Rampage was my embedded systems senior project at UCLA. My team of three
 The system combined camera tracking, speech recognition, gesture recognition, and real-time multiplayer communication through WebSockets.
 </p>
 
-<img src="railgunRampageHero.png">
+<img loading="lazy" decoding="async" src="railgunRampageHero.png" alt="Team demonstration of the multiplayer game">
 </div>
 
 <div class="card">
-<h3>Project Requirements</h3>
+<h2>Project Requirements</h2>
 <ul>
 <li>Multiplayer support (up to 4 players)</li>
 <li>Camera tracking using OpenCV</li>
@@ -135,27 +77,27 @@ The system combined camera tracking, speech recognition, gesture recognition, an
 </div>
 
 <div class="card">
-<h3>System Architecture</h3>
+<h2>System Architecture</h2>
 <p>
 The system used a host script to process all game logic and multiple player scripts communicating over WebSockets. Camera data was processed using OpenCV thresholding, while gesture and speech inputs were processed independently and fused into gameplay logic.
 </p>
 
-<img src="railgunSystemDiagram.png">
+<img loading="lazy" decoding="async" src="railgunSystemDiagram.png" alt="System diagram for the multiplayer game">
 </div>
 
 <div class="card">
-<h3>Hardware Controller and Tracking</h3>
+<h2>Hardware Controller and Tracking</h2>
 <p>
 I worked on the railgun controller integration, including hardware input processing, gesture recognition, and system interaction. The player's controllers were 3D printed railguns with addressable LEDs for camera tracking and immersion, IMU sensors for reloading gestures, an ESP32 for processing and data transmission, a PSU, and more.
 </p>
 
-<img src="railgunFinalIteration.png">
-<img src="cameraTracking.png">
-<img src="computeComponents.png">
+<img loading="lazy" decoding="async" src="railgunFinalIteration.png" alt="Final game controller assembly">
+<img loading="lazy" decoding="async" src="cameraTracking.png" alt="Camera tracking test">
+<img loading="lazy" decoding="async" src="computeComponents.png" alt="Game controller electronics">
 </div>
 
 <div class="card">
-<h3>Software & Input Processing</h3>
+<h2>Software & Input Processing</h2>
 <ul>
 <li>OpenCV camera tracking</li>
 <li>Google Speech-to-Text API</li>
@@ -166,20 +108,20 @@ I worked on the railgun controller integration, including hardware input process
 </div>
 
 <div class="card">
-<h3>Demo Videos</h3>
+<h2>Demo Videos</h2>
 
 <div class="videoGrid">
-  <video controls muted playsinline>
+  <video preload="none" playsinline controls muted playsinline>
     <source src="railgunSingleplayerDemo.mp4" type="video/mp4">
   </video>
 
-  <video controls muted playsinline>
+  <video preload="none" playsinline controls muted playsinline>
     <source src="railgunMultiplayerDemo.mp4" type="video/mp4">
   </video>
 </div>
 
 <div class="card">
-<h3>Technical Challenges</h3>
+<h2>Technical Challenges</h2>
 <ul>
 <li>Low-latency multiplayer synchronization</li>
 <li>Reliable gesture recognition</li>
@@ -189,7 +131,7 @@ I worked on the railgun controller integration, including hardware input process
 </div>
 
 <div class="card">
-<h3>Results</h3>
+<h2>Results</h2>
 <ul>
 <li>Fully functional multiplayer system</li>
 <li>Real-time gameplay with multiple input methods</li>
@@ -198,15 +140,27 @@ I worked on the railgun controller integration, including hardware input process
 </div>
 
 <div class="card">
-<h3>What I Learned</h3>
+<h2>What I Learned</h2>
 <p>
 This project taught me how to integrate hardware, software, networking, and user interaction into one system, and how small changes in system design impact performance and user experience.
 </p>
 </div>
 
 <a href="projects.html" class="backBtn">← Back to Projects</a>
-
-</div>
+</article>
+  </main>
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>© <span id="year"></span> David Arthurian</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/davidarthurian">GitHub</a>
+        <a href="https://www.linkedin.com/in/david-arthurian-1567b91a0/">LinkedIn</a>
+        <a href="https://buymeacoffee.com/davidarthurian">Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site-footer -->
 
 </body>
 </html>
